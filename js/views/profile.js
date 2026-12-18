@@ -27,7 +27,7 @@
             <div class="card profile-hero" id="p-hero">${heroHtml()}</div>
             <section class="card" aria-labelledby="p-form-title">
               <h3 class="section-title" id="p-form-title"><i class="fa-solid fa-user-pen" aria-hidden="true"></i> Data akun</h3>
-              <p class="text-muted">Login di aplikasi ini hanya pura-pura. Data disimpan di browser kamu saja.</p>
+              <p class="text-muted"> </p>
               <form id="p-form" novalidate>
                 <div class="form-group">
                   <label for="p-name">Nama lengkap</label>
