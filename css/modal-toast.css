@@ -1,0 +1,97 @@
+/* modal-toast.css - modal, toast, overlay loading, dan tampilan sukses di dalam modal */
+
+/* ---------- Modal ---------- */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: var(--z-modal); display: grid; place-items: center; padding: 20px;
+  background: var(--overlay); animation: fade-in var(--t-fast) ease-out;
+}
+.modal {
+  display: flex; flex-direction: column; width: 100%; max-height: calc(100vh - 40px);
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg); animation: modal-in var(--t) var(--ease);
+}
+.modal:focus { outline: none; }
+.modal--sm { max-width: 420px; }
+.modal--md { max-width: 560px; }
+.modal--lg { max-width: 760px; }
+.modal__header {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 18px 22px; border-bottom: 1px solid var(--border);
+}
+.modal__header h2 { margin: 0; font-size: 18px; }
+.modal__body { padding: 22px; overflow-y: auto; overscroll-behavior: contain; }
+.modal__footer {
+  display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px;
+  padding: 16px 22px; border-top: 1px solid var(--border);
+}
+.modal__footer .btn-block { flex: 1 1 100%; }
+
+/* Ikon bulat di modal konfirmasi (opsional) */
+.modal-icon {
+  display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto 14px;
+  border-radius: 50%; font-size: 24px;
+}
+.modal-icon--danger { background: var(--danger-soft); color: var(--danger); }
+.modal-icon--warning { background: var(--warning-soft); color: var(--warning); }
+.modal-icon--info { background: var(--info-soft); color: var(--info); }
+
+/* ---------- Tampilan sukses (dipakai modal pembayaran berhasil) ---------- */
+.success-state { text-align: center; padding: 4px 0 18px; }
+.success-state__icon {
+  display: grid; place-items: center; width: 72px; height: 72px; margin: 0 auto 14px;
+  border-radius: 50%; background: var(--success-soft); color: var(--success); font-size: 34px;
+  animation: pop-in 420ms var(--ease) both;
+}
+.success-state h3 { margin-bottom: 4px; font-size: 20px; }
+.success-state p { margin: 0; color: var(--muted); }
+.success-state__amount { margin-top: 10px !important; font-size: 26px; font-weight: 800; color: var(--text) !important; letter-spacing: -0.02em; }
+
+/* ---------- Toast ---------- */
+.toast-root {
+  position: fixed; right: 24px; bottom: 24px; z-index: var(--z-toast);
+  display: flex; flex-direction: column; gap: 10px; width: min(380px, calc(100vw - 32px)); pointer-events: none;
+}
+.toast {
+  pointer-events: auto; display: flex; align-items: flex-start; gap: 12px; padding: 14px 14px 14px 16px;
+  background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--info);
+  border-radius: var(--radius); box-shadow: var(--shadow-lg); animation: toast-in var(--t) var(--ease);
+}
+.toast > i { margin-top: 2px; color: var(--info); }
+.toast p { flex: 1; margin: 0; font-size: 14px; }
+.toast__close { border: 0; background: transparent; color: var(--muted); padding: 2px 4px; border-radius: 6px; }
+.toast__close:hover { color: var(--text); }
+.toast--success { border-left-color: var(--success); } .toast--success > i { color: var(--success); }
+.toast--error { border-left-color: var(--danger); } .toast--error > i { color: var(--danger); }
+.toast--warning { border-left-color: var(--accent); } .toast--warning > i { color: var(--accent); }
+.toast--out { animation: toast-out 200ms ease-in forwards; }
+
+/* ---------- Overlay loading ---------- */
+.loading-overlay {
+  position: fixed; inset: 0; z-index: var(--z-loading); display: grid; place-items: center;
+  background: var(--overlay); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
+}
+.loading-box {
+  display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 28px 36px;
+  background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
+}
+.loading-box p { margin: 0; font-weight: 600; }
+
+/* ---------- Animasi ---------- */
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modal-in { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes toast-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes toast-out { to { opacity: 0; transform: translateX(24px); } }
+@keyframes pop-in { 0% { opacity: 0; transform: scale(.5); } 70% { transform: scale(1.08); } 100% { opacity: 1; transform: scale(1); } }
+
+/* ---------- Mobile: modal menjadi bottom sheet ---------- */
+@media (max-width: 640px) {
+  .toast-root { right: 16px; left: 16px; bottom: 16px; width: auto; }
+  .modal-backdrop { padding: 0; align-items: end; }
+  .modal {
+    max-width: none !important; max-height: 92vh; border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    border-bottom: 0; animation: sheet-in var(--t) var(--ease);
+  }
+  .modal__header, .modal__body, .modal__footer { padding-left: 16px; padding-right: 16px; }
+  .modal__footer > .btn { flex: 1 1 auto; }
+}
+@keyframes sheet-in { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }

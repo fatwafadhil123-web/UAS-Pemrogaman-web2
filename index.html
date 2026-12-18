@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BayarKita - Bayar apa aja, tinggal klik</title>
+  <meta name="description" content="BayarKita: simulasi pembayaran tagihan listrik, PDAM, internet, SPP kuliah, dan isi pulsa.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+
+  <!-- Font & ikon (CDN) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- CSS lokal (urutan penting) -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/modal-toast.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+
+  <!-- Namespace global + terapkan tema lebih awal agar tidak berkedip -->
+  <script>
+    window.BK = { data: {}, utils: {}, core: {}, components: {}, views: {} };
+    (function () {
+      try {
+        var t = JSON.parse(localStorage.getItem('bk_theme'));
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) { /* abaikan */ }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#view">Lewati ke konten utama</a>
+
+  <div class="app" id="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
+      <a class="sidebar__brand" href="#/beranda" aria-label="BayarKita, ke beranda">
+        <img src="assets/img/logo.svg" alt="" width="40" height="40">
+        <span><strong>BayarKita</strong><small>Bayar apa aja, tinggal klik</small></span>
+      </a>
+      <nav class="sidebar__nav" id="nav" aria-label="Menu"></nav>
+      <div class="sidebar__user" id="sidebar-user"></div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- AREA UTAMA -->
+    <div class="main">
+      <header class="topbar">
+        <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-label="Buka menu" aria-controls="sidebar" aria-expanded="false">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+        <div class="topbar__title">
+          <h1 id="page-title">Beranda</h1>
+          <p id="page-subtitle"></p>
+        </div>
+        <div class="topbar__actions">
+          <div class="balance-chip" title="Saldo simulasi">
+            <i class="fa-solid fa-wallet" aria-hidden="true"></i>
+            <span id="topbar-balance">Rp0</span>
+          </div>
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Ganti ke tema gelap" aria-pressed="false">
+            <i class="fa-solid fa-moon" aria-hidden="true"></i>
+          </button>
+          <a href="#/profil" class="avatar" id="topbar-avatar" aria-label="Buka profil"></a>
+        </div>
+      </header>
+
+      <main id="view" class="view" tabindex="-1"></main>
+
+      <footer class="footer">
+        <p>BayarKita adalah aplikasi simulasi untuk tugas kuliah. Tidak ada uang sungguhan yang berpindah.</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Penampung komponen -->
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <div id="loading-overlay" class="loading-overlay" hidden role="status" aria-live="assertive">
+    <div class="loading-box">
+      <div class="spinner spinner--lg" aria-hidden="true"></div>
+      <p id="loading-text">Memproses...</p>
+    </div>
+  </div>
+
+  <!-- Library CDN -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+  <!-- Data (M2) -->
+  <script defer src="js/data/bills.js"></script>
+  <script defer src="js/data/spp.js"></script>
+  <script defer src="js/data/providers.js"></script>
+  <script defer src="js/data/payments.js"></script>
+  <script defer src="js/data/faq.js"></script>
+  <!-- Utils -->
+  <script defer src="js/utils/dom.js"></script>
+  <script defer src="js/utils/format.js"></script>
+  <script defer src="js/utils/storage.js"></script>
+  <script defer src="js/utils/validators.js"></script>
+  <script defer src="js/utils/generators.js"></script>
+  <script defer src="js/utils/delay.js"></script>
+  <!-- Core -->
+  <script defer src="js/core/events.js"></script>
+  <script defer src="js/core/state.js"></script>
+  <script defer src="js/core/router.js"></script>
+  <!-- Components -->
+  <script defer src="js/components/modal.js"></script>
+  <script defer src="js/components/toast.js"></script>
+  <script defer src="js/components/spinner.js"></script>
+  <script defer src="js/components/theme.js"></script>
+  <script defer src="js/components/payment-method.js"></script>
+  <script defer src="js/components/receipt.js"></script>
+  <!-- Views -->
+  <script defer src="js/views/dashboard.js"></script>
+  <script defer src="js/views/bills.js"></script>
+  <script defer src="js/views/spp.js"></script>
+  <script defer src="js/views/topup.js"></script>
+  <script defer src="js/views/history.js"></script>
+  <script defer src="js/views/profile.js"></script>
+  <script defer src="js/views/help.js"></script>
+  <!-- Entry point -->
+  <script defer src="js/main.js"></script>
+</body>
+</html>
